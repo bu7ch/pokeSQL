@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Pokédex Manager</h1>
+
+    <div class="tabs">
+      <button class="tab-button active" data-tab="pokemons">Pokémon</button>
+      <button class="tab-button" data-tab="dresseurs">Dresseurs</button>
+      <button class="tab-button" data-tab="types">Types</button>
+      <button class="tab-button" data-tab="attaques">Attaques</button>
+    </div>
+
+    <div id="pokemons" class="tab-content active">
+      <h2>Liste des Pokémon</h2>
+      <button id="addPokemonBtn">Ajouter un Pokémon</button>
+      <table id="pokemonTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Type Principal</th>
+            <th>Type Secondaire</th>
+            <th>Niveau</th>
+            <th>HP</th>
+            <th>Attaque</th>
+            <th>Défense</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les données seront insérées ici par JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="dresseurs" class="tab-content">
+      <h2>Liste des Dresseurs</h2>
+      <table id="dresseurTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Ville d'origine</th>
+            <th>Nombre de Pokémon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les données seront insérées ici par JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="types" class="tab-content">
+      <h2>Types de Pokémon</h2>
+      <table id="typeTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Couleur</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les données seront insérées ici par JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="attaques" class="tab-content">
+      <h2>Liste des Attaques</h2>
+      <table id="attaqueTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Puissance</th>
+            <th>Précision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les données seront insérées ici par JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal pour ajouter un Pokémon -->
+    <div id="addPokemonModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Ajouter un Pokémon</h2>
+        <form id="pokemonForm">
+          <label for="nom">Nom:</label>
+          <input type="text" id="nom" name="nom" required>
+
+          <label for="type_principal">Type Principal:</label>
+          <select id="type_principal" name="type_principal" required>
+            <option value="">Sélectionnez un type</option>
+          </select>
+
+          <label for="type_secondaire">Type Secondaire (optionnel):</label>
+          <select id="type_secondaire" name="type_secondaire">
+            <option value="">Aucun</option>
+          </select>
+
+          <label for="niveau">Niveau:</label>
+          <input type="number" id="niveau" name="niveau" min="1" max="100" value="1" required>
+
+          <label for="hp">HP:</label>
+          <input type="number" id="hp" name="hp" min="1" value="30" required>
+
+          <label for="attaque">Attaque:</label>
+          <input type="number" id="attaque" name="attaque" min="1" value="40" required>
+
+          <label for="defense">Défense:</label>
+          <input type="number" id="defense" name="defense" min="1" value="40" required>
+
+          <button type="submit">Ajouter</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
